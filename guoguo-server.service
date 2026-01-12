@@ -1,0 +1,23 @@
+[Unit]
+Description=Guoguo HTTP API Server
+After=network.target
+
+[Service]
+Type=simple
+User=jswh
+WorkingDirectory=/home/jswh/Codes/guoguo
+ExecStart=/home/jswh/.local/bin/uv run guoguo-server --host 127.0.0.1 --port 5000 --auto-init
+Restart=on-failure
+RestartSec=5
+
+# Environment
+Environment=GUOGUO_DEVICE=cpu
+Environment=OMP_NUM_THREADS=4
+# Environment=GUOGUO_DEVICE=cuda
+
+# Resource limits
+Nice=10
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target
